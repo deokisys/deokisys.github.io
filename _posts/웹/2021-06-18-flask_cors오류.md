@@ -30,3 +30,15 @@ math : true
 ### 기타 설명
 - 모든 리소스에 대해 접근
   - `CORS(app,resources={r'*': {'origins': '*'}})`
+
+## 덧붙임 (2026.12)
+
+CORS는 브라우저가 적용하는 제한이다. 프로토콜, 도메인, 포트 중 하나라도 다르면 다른 출처(origin)로 본다.
+
+`'*'`는 모든 출처를 허용하므로 개발할 때는 편하지만, 실제 서비스에서는 허용할 주소를 지정하는 것이 안전하다.
+
+```python
+CORS(app, resources={r'/api/*': {'origins': 'https://example.com'}})
+```
+
+쿠키를 함께 주고받아야 한다면 `supports_credentials=True`도 설정하고, 요청하는 쪽에서도 credentials 옵션을 켜야 한다.

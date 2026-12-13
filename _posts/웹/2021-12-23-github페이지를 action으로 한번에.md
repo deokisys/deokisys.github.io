@@ -9,7 +9,7 @@ math : true
 
 
 ## action 활용
-- [이전]()에는 직접 로컬에서 빌드하고 깃헙 페이지로 넘겨야 되는 번거로움있는데, 이를 action이 자동으로 하도록 해보자.
+- 이전에는 직접 로컬에서 빌드하고 깃헙 페이지로 넘겨야 되는 번거로움있는데, 이를 action이 자동으로 하도록 해보자.
 
 ### market에 있는거 활용
 - [제작자 참고](https://github.com/marketplace/actions/github-pages-action)
@@ -21,7 +21,7 @@ math : true
  - name: 깃 페이지 테스트
     uses: peaceiris/actions-gh-pages@v3.7.3
     with:
-      github_token: ${{ secrets.GITHUB_TOKEN }}
+      github_token: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw %}
       publish_dir: client/build
 ```
 

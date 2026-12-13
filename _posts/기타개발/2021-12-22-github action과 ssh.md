@@ -22,18 +22,18 @@ math : true
 - name: ssh 연결하기
   uses: appleboy/ssh-action@v0.1.4
   with:
-    host: ${{ secrets.SSH_HOST }}
-    username: ${{ secrets.SSH_USERNAME }}
-    password: ${{ secrets.SSH_PASSWORD }}
-    port: ${{ secrets.SSH_PORT }}
+    host: {% raw %}${{ secrets.SSH_HOST }}{% endraw %}
+    username: {% raw %}${{ secrets.SSH_USERNAME }}{% endraw %}
+    password: {% raw %}${{ secrets.SSH_PASSWORD }}{% endraw %}
+    port: {% raw %}${{ secrets.SSH_PORT }}{% endraw %}
     script: whoami # ssh연결후 실행하고 싶은 명령어
 ```
 
 ### scp 연결
 - 위의 모듈이 아닌 sshpass를 이용한 연결법
-- `sshpass -p ${{ secrets.SSH_PASSWORD }} scp -o StrictHostKeyChecking=no -P ${{secrets.SSH_PORT}} -r [옮길 폴더] ${{secrets.SSH_USERNAME}}@${{secrets.SSH_HOST}}:[목적지폴더]`
+- `sshpass -p {% raw %}${{ secrets.SSH_PASSWORD }}{% endraw %} scp -o StrictHostKeyChecking=no -P {% raw %}${{secrets.SSH_PORT}}{% endraw %} -r [옮길 폴더] {% raw %}${{secrets.SSH_USERNAME}}{% endraw %}@{% raw %}${{secrets.SSH_HOST}}{% endraw %}:[목적지폴더]`
   - 예시
-    - `sshpass -p ${{ secrets.SSH_PASSWORD }} scp -o StrictHostKeyChecking=no -P ${{secrets.SSH_PORT}} -r ./build/* ${{secrets.SSH_USERNAME}}@${{secrets.SSH_HOST}}:/var/www/testtest`
+    - `sshpass -p {% raw %}${{ secrets.SSH_PASSWORD }}{% endraw %} scp -o StrictHostKeyChecking=no -P {% raw %}${{secrets.SSH_PORT}}{% endraw %} -r ./build/* {% raw %}${{secrets.SSH_USERNAME}}{% endraw %}@{% raw %}${{secrets.SSH_HOST}}{% endraw %}:/var/www/testtest`
     - build폴더 내용물을 /var/www/testtest로 복사
   - sshpass를 이용하여 비밀번호를 입력
   - StrictHostKeyChecking=no 이 옵션을 통해 추가적인 키 확인을 안하도록 한다.
@@ -44,7 +44,7 @@ math : true
 
 ### rsync 연결
 - scp보다 빠르다고 한다.
-- `rsync --rsh = "sshpass -p ${{secrets.SSH_KEY}} ssh -l ${{secrets.SSH_USERNAME}} -p ${{secrets.SSH_PORT}}" build/ ${{secrets.SSH_HOST}}:/var/www/testtest/`
+- `rsync --rsh = "sshpass -p {% raw %}${{secrets.SSH_KEY}}{% endraw %} ssh -l {% raw %}${{secrets.SSH_USERNAME}}{% endraw %} -p {% raw %}${{secrets.SSH_PORT}}{% endraw %}" build/ {% raw %}${{secrets.SSH_HOST}}{% endraw %}:/var/www/testtest/`
   - cli버전도 가능하게 하고싶었지만 작동 안됨
   - 마켓에서 작동하는 rsync를 활용[제작자](https://github.com/marketplace/actions/rsync-deployments-action)
 - rsync는 폴더 하나를 통째로 동기화가 가능해서 따로 삭제를 안해도 된다는 장점
@@ -57,9 +57,9 @@ math : true
     switches: -avzr
     path: client/build/
     remote_path: /var/www/testtest/
-    remote_host: ${{secrets.SSH_HOST}}
-    remote_user: ${{secrets.SSH_USERNAME}}
-    remote_key: ${{ secrets.SSH_KEY }}
+    remote_host: {% raw %}${{secrets.SSH_HOST}}{% endraw %}
+    remote_user: {% raw %}${{secrets.SSH_USERNAME}}{% endraw %}
+    remote_key: {% raw %}${{ secrets.SSH_KEY }}{% endraw %}
 ```
 
   - 여기서 key는 위에서 사용하던 ssh의 비밀번호가 아닌 rsa키를 만들어야한다.

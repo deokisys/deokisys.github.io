@@ -29,7 +29,7 @@ math: true
 - 0과 1로 출력값을 압축 하여 분류
 
 ### sigmoid
-![sigmoid](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logistic-curve.svg/1024px-Logistic-curve.svg.png)
+![sigmoid](https://upload.wikimedia.org/wikipedia/commons/8/88/Logistic-curve.svg)
 - 0과 1사이에 s와 같은 곡선의 형태로 곡선의 형태로 표현된다.
 - $$ g(z) = \frac{1}{(1+e^{-z})}$$
    - 이 공식은 큰값들은 1에 가까워지며, 작은값들은 0에 수렴한다.

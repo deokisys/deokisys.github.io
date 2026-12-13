@@ -3,17 +3,18 @@ layout: page
 title: About
 permalink: /about/
 toc: true
+description: 프론트엔드 개발자 서준배의 소개와 경력, 프로젝트입니다.
 ---
 
 안녕하세요?  
 저는 서준배에요. 만나서 반갑습니다.  
 
+현장의 복잡한 업무를 직관적인 웹 인터페이스로 단순화하고, 실시간 데이터와 사용자 경험을 함께 개선해 온 프론트엔드 개발자입니다.
+
 ---
 
 ### 인적사항
 - 이름: 서준배
-- 나이: 1993년 9월 28일 (만27세)
-- 성별: 남
 - 이메일: sjb378@me.com
 
 ---
@@ -26,11 +27,25 @@ toc: true
 
 ### 경력
 
-- NAVER Internship
-   - FE플랫폼 프론트엔드 인턴
-   - 2020.01.06 ~ 2020.02.28
+#### NAVER LABS (2025.12 ~ 2026.06)
+Robotics & Embodied AI / SW 개발 인턴
 
-- 현재 무직
+- 모바일 로봇(AMR)의 측위 데이터를 시각화하는 실시간 모니터링 대시보드 개발 참여
+- React와 three.js로 로봇 위치, 이동 경로, 센서 데이터를 3D로 실시간 시각화
+- Geometry와 Buffer를 재사용하고 데이터만 갱신하는 구조로 바꿔 렌더링 비용 절감
+- Chrome DevTools로 INP와 Reflow 원인을 분석해 불필요한 DOM 업데이트 제거
+- API 서버와 로봇 데이터 처리 서버를 분리하고 MQTT 기반 데이터 처리 구조 도입
+
+#### 지오로봇 (2025.02 ~ 2025.12)
+기업부설연구소 / SW 개발
+
+- 로봇 관제 및 작업 관리 플랫폼의 프론트엔드를 초기 설계부터 개발 (React)
+- Canvas로 웹 지도 편집 기능 구현, 좌표 입력 대신 지도 클릭 방식으로 편의성 개선
+- MQTT 통신으로 로봇 위치와 상태를 실시간 시각화하고 관제
+- Docker 기반 개발, 배포 환경을 구축해 설치 과정 단순화
+
+#### NAVER Internship (2020.01 ~ 2020.02)
+- FE플랫폼 프론트엔드 인턴
 
 ---
 
@@ -43,11 +58,11 @@ toc: true
 - 웹 일반
    - HTML, CSS, JavaScript(ES6)
 - 프론트엔드
-   - React, Sass 
+   - React, three.js, Canvas, Sass 
 - 백엔드
-   - Node.js, mysql
+   - Node.js, mysql, MQTT
 - 기타
-   - Git & GitHub, NCP, heroku
+   - Git & GitHub, Docker, NCP, heroku
 - 로봇
    - ROS(robot operating system)
 - 딥러닝

@@ -10,18 +10,21 @@ math : true
 
 ### 배열만들기
 - 기본적인 배열만들기
+
 ```js
 let a = []
 let a = Array(/*배열갯수*/)
 ```
 
 - 채워진 배열 만들기
+
 ```js
 let a = Array(10).fill(/*넣을것*/)
 
 ```
 
 - 이중배열!
+
 ```js
 //undefined로 이루어진 10*10짜리 배열이 만들어진다.
 //let a = Array(10).fill(Array(10).fill(undefined))  잘못된 방식! 같은 배열을 만들게 된다.

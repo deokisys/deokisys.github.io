@@ -65,7 +65,7 @@ jobs:                                 # Job 설정
       # CI관련된 에러로 문법관련 경고를 무시한다는 의미의 환경변수
       # CI에서 문법 검사를 필요할경우 기본 옵션인 true로 써야한다.
       CI: false  # 어찌보면 편법, 기본적으로 true로 사용하기
-      working-directory: ./client # 실제로 작동하지는 않고 필요할때 변수처럼 사용 ${{env.working-directory}}
+      working-directory: ./client # 실제로 작동하지는 않고 필요할때 변수처럼 사용 {% raw %}${{env.working-directory}}{% endraw %}
 
     # 변수 선언하는 영역으로 matrix를 통해 관리
     strategy:
@@ -78,20 +78,20 @@ jobs:                                 # Job 설정
         uses: actions/checkout@v4 # 2023기준 최신 4버전
         with:
           ref: 'actionTEST' # 특정 브랜치, sha로 지정가능
-          # ref: ${{ github.event.pull_request.head.sha }} # pullrequest시의 제일 높은 헤드를 가져온다. = 쉽게 말해 pull request한 시점의 파일을 사용
+          # ref: {% raw %}${{ github.event.pull_request.head.sha }}{% endraw %} # pullrequest시의 제일 높은 헤드를 가져온다. = 쉽게 말해 pull request한 시점의 파일을 사용
         
       # node설치 https://github.com/actions/setup-node
       # + node 캐시
-      - name: use node version ${{matrix.node-version}} # 노드 버전 설치
+      - name: use node version {% raw %}${{matrix.node-version}}{% endraw %} # 노드 버전 설치
         uses: actions/setup-node@v4 # 2023기준 최신 4버전
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: {% raw %}${{ matrix.node-version }}{% endraw %}
           # setup-node에서 이젠 캐시도 지원 npm, yarn, pnpm(v6.10+)
           # 캐시는 옵션으로, 작성 안하면 캐시 작동 안함
           cache: 'yarn' 
           # 기본적으로 package-lock.json, yarn.lock을 찾지만 만약 따로 관리하는게 있다면 여기서 특정 파일을 지정하는것도 가능
           # 따로 파일 관리 안하면, 기본 옵션으로 자동으로 잘 찾아준다.
-          cache-dependency-path: ${{env.working-directory}}/yarn.lock
+          cache-dependency-path: {% raw %}${{env.working-directory}}{% endraw %}/yarn.lock
       
       - name: yarn install           # 설치
         run: yarn install
@@ -107,7 +107,7 @@ jobs:                                 # Job 설정
 - [문서](https://github.com/actions/checkout)참고
 - ref/sha를 통해 특정 지점, 브랜치의 내용을 checkout한다.
   - 일반적인 checkout으로 생각해도 될듯
-- ${{ github.event.pull_request.head.sha }}로 pull request의 commit을 이용 가능!
+- {% raw %}${{ github.event.pull_request.head.sha }}{% endraw %}로 pull request의 commit을 이용 가능!
 
 ### on
 - 이 workflow를 활성시키는 트리거, 행동을 지정
@@ -224,7 +224,7 @@ jobs:
 
 - `new repository secret`으로 action에서 사용하는 숨겨진 환경변수를 생성한다.
   - ![키 예시](https://user-images.githubusercontent.com/24247768/146713261-0d1cc998-7930-4d98-a590-7a9145d7100b.png)
-- 이를 통해 action의 yml에서는 `${{secrets.AWS_ACCESS_KEY_ID}}`로 해당 값을 불러오는게 가능해진다.
+- 이를 통해 action의 yml에서는 `{% raw %}${{secrets.AWS_ACCESS_KEY_ID}}{% endraw %}`로 해당 값을 불러오는게 가능해진다.
 - action작동시에는 secrets의 키에 해당하는 값은 자동적으로 ***로 암호화해서 로그에는 보이지만 실제로 잘 저장되고 있다.
 
 ### env 방법1
@@ -235,36 +235,36 @@ jobs:
 - name:  build            # 빌드시작
   env:
     # run: env-cmd -f .env react-scripts build
-    REACT_APP_DEV_API: ${{ secrets.REACT_APP_DEV_API}}
-    REACT_APP_DEV_CHAT: ${{ secrets.REACT_APP_DEV_CHAT}}
+    REACT_APP_DEV_API: {% raw %}${{ secrets.REACT_APP_DEV_API}}{% endraw %}
+    REACT_APP_DEV_CHAT: {% raw %}${{ secrets.REACT_APP_DEV_CHAT}}{% endraw %}
     ## Firebase
-    REACT_APP_DEV_API_KEY: ${{ secrets.REACT_APP_DEV_API_KEY}}
-    REACT_APP_DEV_AUTH_DOMAIN: ${{ secrets.REACT_APP_DEV_AUTH_DOMAIN}}
-    REACT_APP_DEV_DATABASE_URL: = ${{ secrets.REACT_APP_DEV_DATABASE_URL}}
-    REACT_APP_DEV_PROJECT_ID: = ${{ secrets.REACT_APP_DEV_PROJECT_ID}}
-    REACT_APP_DEV_STORAGE_BUCKET: = ${{ secrets.REACT_APP_DEV_STORAGE_BUCKET}}
-    REACT_APP_DEV_MESSAGING_SENDERID: = ${{ secrets.REACT_APP_DEV_MESSAGING_SENDERID}}
-    REACT_APP_DEV_APP_ID: ${{ secrets.REACT_APP_DEV_APP_ID}}
-    REACT_APP_DEV_MEASUREMENT_ID:  ${{ secrets.REACT_APP_DEV_MEASUREMENT_ID}}
+    REACT_APP_DEV_API_KEY: {% raw %}${{ secrets.REACT_APP_DEV_API_KEY}}{% endraw %}
+    REACT_APP_DEV_AUTH_DOMAIN: {% raw %}${{ secrets.REACT_APP_DEV_AUTH_DOMAIN}}{% endraw %}
+    REACT_APP_DEV_DATABASE_URL: = {% raw %}${{ secrets.REACT_APP_DEV_DATABASE_URL}}{% endraw %}
+    REACT_APP_DEV_PROJECT_ID: = {% raw %}${{ secrets.REACT_APP_DEV_PROJECT_ID}}{% endraw %}
+    REACT_APP_DEV_STORAGE_BUCKET: = {% raw %}${{ secrets.REACT_APP_DEV_STORAGE_BUCKET}}{% endraw %}
+    REACT_APP_DEV_MESSAGING_SENDERID: = {% raw %}${{ secrets.REACT_APP_DEV_MESSAGING_SENDERID}}{% endraw %}
+    REACT_APP_DEV_APP_ID: {% raw %}${{ secrets.REACT_APP_DEV_APP_ID}}{% endraw %}
+    REACT_APP_DEV_MEASUREMENT_ID:  {% raw %}${{ secrets.REACT_APP_DEV_MEASUREMENT_ID}}{% endraw %}
 
-    REACT_APP_PROD_API: ${{ secrets.REACT_APP_PROD_API}}
-    REACT_APP_PROD_CHAT: ${{ secrets.REACT_APP_PROD_CHAT}}
+    REACT_APP_PROD_API: {% raw %}${{ secrets.REACT_APP_PROD_API}}{% endraw %}
+    REACT_APP_PROD_CHAT: {% raw %}${{ secrets.REACT_APP_PROD_CHAT}}{% endraw %}
     ## Firebase
-    REACT_APP_API_KEY: ${{ secrets.REACT_APP_API_KEY}}
-    REACT_APP_AUTH_DOMAIN: ${{ secrets.REACT_APP_AUTH_DOMAIN}}
-    REACT_APP_DATABASE_URL: ${{ secrets.REACT_APP_DATABASE_URL}}
-    REACT_APP_PROJECT_ID: ${{ secrets.REACT_APP_PROJECT_ID}}
-    REACT_APP_STORAGE_BUCKET: ${{ secrets.REACT_APP_STORAGE_BUCKET}}
-    REACT_APP_MESSAGING_SENDERID: ${{ secrets.REACT_APP_MESSAGING_SENDERID}}
-    REACT_APP_APP_ID: ${{ secrets.REACT_APP_APP_ID}}
-    REACT_APP_MEASUREMENT_ID: ${{ secrets.REACT_APP_MEASUREMENT_ID}}
-    REACT_APP_KAKAO_KEY: ${{ secrets.REACT_APP_KAKAO_KEY}}
-    REACT_APP_GOOGLE_KEY: ${{ secrets.REACT_APP_GOOGLE_KEY}}
-    DEV_BUCKET: ${{ secrets.DEV_BUCKET}}
+    REACT_APP_API_KEY: {% raw %}${{ secrets.REACT_APP_API_KEY}}{% endraw %}
+    REACT_APP_AUTH_DOMAIN: {% raw %}${{ secrets.REACT_APP_AUTH_DOMAIN}}{% endraw %}
+    REACT_APP_DATABASE_URL: {% raw %}${{ secrets.REACT_APP_DATABASE_URL}}{% endraw %}
+    REACT_APP_PROJECT_ID: {% raw %}${{ secrets.REACT_APP_PROJECT_ID}}{% endraw %}
+    REACT_APP_STORAGE_BUCKET: {% raw %}${{ secrets.REACT_APP_STORAGE_BUCKET}}{% endraw %}
+    REACT_APP_MESSAGING_SENDERID: {% raw %}${{ secrets.REACT_APP_MESSAGING_SENDERID}}{% endraw %}
+    REACT_APP_APP_ID: {% raw %}${{ secrets.REACT_APP_APP_ID}}{% endraw %}
+    REACT_APP_MEASUREMENT_ID: {% raw %}${{ secrets.REACT_APP_MEASUREMENT_ID}}{% endraw %}
+    REACT_APP_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_KAKAO_KEY}}{% endraw %}
+    REACT_APP_GOOGLE_KEY: {% raw %}${{ secrets.REACT_APP_GOOGLE_KEY}}{% endraw %}
+    DEV_BUCKET: {% raw %}${{ secrets.DEV_BUCKET}}{% endraw %}
     ##oauth
-    REACT_APP_DEV_KAKAO_KEY: ${{ secrets.REACT_APP_DEV_KAKAO_KEY}}
-    REACT_APP_DEV_OAUTH_KAKAO_KEY: ${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}
-    REACT_APP_DEV_OAUTH_GOOGLE_KEY: ${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}}
+    REACT_APP_DEV_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_DEV_KAKAO_KEY}}{% endraw %}
+    REACT_APP_DEV_OAUTH_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}{% endraw %}
+    REACT_APP_DEV_OAUTH_GOOGLE_KEY: {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}}{% endraw %}
   run: yarn run build
 ```
 
@@ -274,36 +274,36 @@ jobs:
 ```yml
 - name: .env파일 만들기
   env:
-    REACT_APP_DEV_API: ${{ secrets.REACT_APP_DEV_API}}
-    REACT_APP_DEV_CHAT: ${{ secrets.REACT_APP_DEV_CHAT}}
+    REACT_APP_DEV_API: {% raw %}${{ secrets.REACT_APP_DEV_API}}{% endraw %}
+    REACT_APP_DEV_CHAT: {% raw %}${{ secrets.REACT_APP_DEV_CHAT}}{% endraw %}
     ## Firebase
-    REACT_APP_DEV_API_KEY: ${{ secrets.REACT_APP_DEV_API_KEY}}
-    REACT_APP_DEV_AUTH_DOMAIN: ${{ secrets.REACT_APP_DEV_AUTH_DOMAIN}}
-    REACT_APP_DEV_DATABASE_URL: = ${{ secrets.REACT_APP_DEV_DATABASE_URL}}
-    REACT_APP_DEV_PROJECT_ID: = ${{ secrets.REACT_APP_DEV_PROJECT_ID}}
-    REACT_APP_DEV_STORAGE_BUCKET: = ${{ secrets.REACT_APP_DEV_STORAGE_BUCKET}}
-    REACT_APP_DEV_MESSAGING_SENDERID: = ${{ secrets.REACT_APP_DEV_MESSAGING_SENDERID}}
-    REACT_APP_DEV_APP_ID: ${{ secrets.REACT_APP_DEV_APP_ID}}
-    REACT_APP_DEV_MEASUREMENT_ID:  ${{ secrets.REACT_APP_DEV_MEASUREMENT_ID}}
+    REACT_APP_DEV_API_KEY: {% raw %}${{ secrets.REACT_APP_DEV_API_KEY}}{% endraw %}
+    REACT_APP_DEV_AUTH_DOMAIN: {% raw %}${{ secrets.REACT_APP_DEV_AUTH_DOMAIN}}{% endraw %}
+    REACT_APP_DEV_DATABASE_URL: = {% raw %}${{ secrets.REACT_APP_DEV_DATABASE_URL}}{% endraw %}
+    REACT_APP_DEV_PROJECT_ID: = {% raw %}${{ secrets.REACT_APP_DEV_PROJECT_ID}}{% endraw %}
+    REACT_APP_DEV_STORAGE_BUCKET: = {% raw %}${{ secrets.REACT_APP_DEV_STORAGE_BUCKET}}{% endraw %}
+    REACT_APP_DEV_MESSAGING_SENDERID: = {% raw %}${{ secrets.REACT_APP_DEV_MESSAGING_SENDERID}}{% endraw %}
+    REACT_APP_DEV_APP_ID: {% raw %}${{ secrets.REACT_APP_DEV_APP_ID}}{% endraw %}
+    REACT_APP_DEV_MEASUREMENT_ID:  {% raw %}${{ secrets.REACT_APP_DEV_MEASUREMENT_ID}}{% endraw %}
 
-    REACT_APP_PROD_API: ${{ secrets.REACT_APP_PROD_API}}
-    REACT_APP_PROD_CHAT: ${{ secrets.REACT_APP_PROD_CHAT}}
+    REACT_APP_PROD_API: {% raw %}${{ secrets.REACT_APP_PROD_API}}{% endraw %}
+    REACT_APP_PROD_CHAT: {% raw %}${{ secrets.REACT_APP_PROD_CHAT}}{% endraw %}
     ## Firebase
-    REACT_APP_API_KEY: ${{ secrets.REACT_APP_API_KEY}}
-    REACT_APP_AUTH_DOMAIN: ${{ secrets.REACT_APP_AUTH_DOMAIN}}
-    REACT_APP_DATABASE_URL: ${{ secrets.REACT_APP_DATABASE_URL}}
-    REACT_APP_PROJECT_ID: ${{ secrets.REACT_APP_PROJECT_ID}}
-    REACT_APP_STORAGE_BUCKET: ${{ secrets.REACT_APP_STORAGE_BUCKET}}
-    REACT_APP_MESSAGING_SENDERID: ${{ secrets.REACT_APP_MESSAGING_SENDERID}}
-    REACT_APP_APP_ID: ${{ secrets.REACT_APP_APP_ID}}
-    REACT_APP_MEASUREMENT_ID: ${{ secrets.REACT_APP_MEASUREMENT_ID}}
-    REACT_APP_KAKAO_KEY: ${{ secrets.REACT_APP_KAKAO_KEY}}
-    REACT_APP_GOOGLE_KEY: ${{ secrets.REACT_APP_GOOGLE_KEY}}
-    DEV_BUCKET: ${{ secrets.DEV_BUCKET}}
+    REACT_APP_API_KEY: {% raw %}${{ secrets.REACT_APP_API_KEY}}{% endraw %}
+    REACT_APP_AUTH_DOMAIN: {% raw %}${{ secrets.REACT_APP_AUTH_DOMAIN}}{% endraw %}
+    REACT_APP_DATABASE_URL: {% raw %}${{ secrets.REACT_APP_DATABASE_URL}}{% endraw %}
+    REACT_APP_PROJECT_ID: {% raw %}${{ secrets.REACT_APP_PROJECT_ID}}{% endraw %}
+    REACT_APP_STORAGE_BUCKET: {% raw %}${{ secrets.REACT_APP_STORAGE_BUCKET}}{% endraw %}
+    REACT_APP_MESSAGING_SENDERID: {% raw %}${{ secrets.REACT_APP_MESSAGING_SENDERID}}{% endraw %}
+    REACT_APP_APP_ID: {% raw %}${{ secrets.REACT_APP_APP_ID}}{% endraw %}
+    REACT_APP_MEASUREMENT_ID: {% raw %}${{ secrets.REACT_APP_MEASUREMENT_ID}}{% endraw %}
+    REACT_APP_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_KAKAO_KEY}}{% endraw %}
+    REACT_APP_GOOGLE_KEY: {% raw %}${{ secrets.REACT_APP_GOOGLE_KEY}}{% endraw %}
+    DEV_BUCKET: {% raw %}${{ secrets.DEV_BUCKET}}{% endraw %}
     ##oauth
-    REACT_APP_DEV_KAKAO_KEY: ${{ secrets.REACT_APP_DEV_KAKAO_KEY}}
-    REACT_APP_DEV_OAUTH_KAKAO_KEY: ${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}
-    REACT_APP_DEV_OAUTH_GOOGLE_KEY: ${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}}
+    REACT_APP_DEV_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_DEV_KAKAO_KEY}}{% endraw %}
+    REACT_APP_DEV_OAUTH_KAKAO_KEY: {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}{% endraw %}
+    REACT_APP_DEV_OAUTH_GOOGLE_KEY: {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}}{% endraw %}
   run: |
     echo REACT_APP_DEV_API = $REACT_APP_DEV_API >> .env
     echo REACT_APP_DEV_CHAT = $REACT_APP_DEV_CHAT >> .env
@@ -323,9 +323,9 @@ jobs:
     echo REACT_APP_GOOGLE_KEY = $REACT_APP_GOOGLE_KEY>> .env
     echo DEV_BUCKET = $DEV_BUCKET>> .env
 
-    echo REACT_APP_DEV_KAKAO_KEY = ${{ secrets.REACT_APP_DEV_KAKAO_KEY}}>> .env
-    echo REACT_APP_DEV_OAUTH_KAKAO_KEY = ${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}>> .env
-    echo REACT_APP_DEV_OAUTH_GOOGLE_KEY = ${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}} >> .env
+    echo REACT_APP_DEV_KAKAO_KEY = {% raw %}${{ secrets.REACT_APP_DEV_KAKAO_KEY}}{% endraw %}>> .env
+    echo REACT_APP_DEV_OAUTH_KAKAO_KEY = {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_KAKAO_KEY}}{% endraw %}>> .env
+    echo REACT_APP_DEV_OAUTH_GOOGLE_KEY = {% raw %}${{ secrets.REACT_APP_DEV_OAUTH_GOOGLE_KEY}}{% endraw %} >> .env
     
 ```
 

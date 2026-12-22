@@ -4,6 +4,24 @@ layout: default
 
 <div class="home">
 
+  {% if paginator == nil or paginator.page == 1 %}
+    <section class="post-content" aria-labelledby="blog-intro-title">
+      <h1 id="blog-intro-title">서준배의 메모장</h1>
+      <p>웹 개발과 로봇 소프트웨어를 공부하고 개발하면서 마주친 문제와 해결 과정을 기록하는 공간입니다. 프론트엔드, 실시간 데이터 시각화, 개발 환경 설정, 알고리즘과 AI 학습 기록을 다룹니다.</p>
+      <p>예전 학습 일지부터 실무에 도움이 되는 기술 정리까지 모두 열람할 수 있습니다. <a href="{{ '/about/' | relative_url }}">운영자 소개</a>, <a href="{{ '/categories/' | relative_url }}">분야별 글</a>, <a href="{{ '/years/' | relative_url }}">연도별 전체 기록</a>에서 원하는 글을 찾아보세요.</p>
+      <h2>추천 기술 글</h2>
+      <ul>
+        {% for feature in site.data.featured_posts %}
+          {% assign featured_post = site.posts | where: "title", feature.title | first %}
+          {% if featured_post %}
+            <li><a href="{{ featured_post.url | relative_url }}">{{ featured_post.title | escape }}</a> — {{ feature.description | escape }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    <h2>최근 게시글</h2>
+  {% endif %}
+
   {{ content }}
 
   {% if site.paginate %}

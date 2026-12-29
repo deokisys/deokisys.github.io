@@ -1,5 +1,6 @@
 ---
 layout: post
+date: 2026-12-30 08:50:25 +0900
 title: 개인 프로젝트를 GitHub Pages로 이전하기 (Webpack, GitHub Actions)
 categories: 기타개발
 tags: [github, github-pages, action, webpack, react, 배포]

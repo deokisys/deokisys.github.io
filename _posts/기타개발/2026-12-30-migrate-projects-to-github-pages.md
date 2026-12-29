@@ -191,7 +191,7 @@ jobs:
 - 실제 브라우저에서 JS, CSS, 모델 파일 등이 정상적으로 로딩되는지 확인한다. 각스더는 메뉴 이동 및 새로고침도 확인할 것.
 - 예전 서버나 도메인은 다른 프로젝트에서 사용하고 있을 수 있으므로 새 사이트의 동작이 확인되기 전에는 해지하지 않는다.
 
-## 이번에 이전하는 프로젝트
+## 이번에 이전한 프로젝트
 
 ### 화장 시뮬레이터
 
@@ -214,12 +214,18 @@ jobs:
 
 ## 배포 주소
 
-- 현재는 두 프로젝트의 로컬 production 빌드에 성공했고, 각스더의 기존 reducer 테스트 31개도 통과했다. Pages 설정 변경과 실제 공개 사이트 동작 확인을 마친 뒤 아래 주소로 정리할 예정이다.
+- 두 프로젝트 모두 로컬 production 빌드 및 GitHub Actions의 build, deploy가 성공했다.
+  - [화장 시뮬레이터 Action 실행 결과](https://github.com/deokisys/w4makeupFE/actions/runs/52639796113)
+  - [각스더 Action 실행 결과](https://github.com/deokisys/foundark-Front/actions/runs/52639785608)
+- 실제 공개 페이지에서도 HTML, JS, CSS 및 이미지 파일이 정상적으로 로딩되는 것을 확인했다.
+  - 화장 시뮬레이터는 얼굴인식 모델의 manifest와 weight 파일들이 정상적으로 제공되고 모델 로딩 후 사진 선택이 활성화되는 것까지 확인했다. 실제 얼굴 사진으로 화장 결과를 확인하는 테스트는 별도로 진행하지 않았다.
+  - 각스더는 기존 reducer 테스트 31개가 통과했으며 파메 계산기, 엘라어 생성기, 초월 도구 메뉴 이동 및 초월 카드 이미지, 하위 페이지에서의 새로고침을 확인했다.
+- 각스더의 develop 브랜치도 master의 이전 변경 사항까지 fast-forward하여 기존 rsync workflow가 남아있지 않도록 정리했다. 기존 gh-pages 브랜치는 그대로 두었다.
 
-| 프로젝트 | GitHub Pages 예정 주소 |
+| 프로젝트 | GitHub Pages 주소 |
 | --- | --- |
-| 화장 시뮬레이터 | https://deokisys.github.io/w4makeupFE/ |
-| 각스더 | https://deokisys.github.io/foundark-Front/ |
+| 화장 시뮬레이터 | [화장 시뮬레이터 바로가기](https://deokisys.github.io/w4makeupFE/) |
+| 각스더 | [각스더 바로가기](https://deokisys.github.io/foundark-Front/) |
 
 - 예전에 직접 구성했던 배포 과정도 좋은 경험이었으나, 간단한 프론트 프로젝트를 계속 서비스하기 위해 서버까지 유지할 필요는 없을 것 같다.
 - 앞으로는 서버가 필요한 프로젝트와 정적 호스팅으로 충분한 프로젝트를 구분하고, 정적 웹 프로젝트는 가능하면 GitHub Pages 등을 이용해보려고 한다.

@@ -99,9 +99,60 @@ plugins:
   - 로컬에서 Jekyll로 빌드할 경우에는 설치된 gem이나 Gemfile에도 필요한 의존성이 있어야 한다.
   - 내 블로그는 기존에 직접 만든 sitemap.xml이 있었으므로 새 파일을 추가로 만들지 않고 기존 파일을 수정하였다.
 
-## sitemap.xml 작성
+## sitemap.xml 설정
+
+### 먼저 자동 생성 플러그인이 있는지 확인
+
+- 다른 블로그에서 sitemap.xml을 직접 만들라고 해서 나도 예전에 그냥 따라 만들었었다.
+  - 테마마다 설정과 페이지의 구조가 다른데 내 블로그에 해당 코드가 필요한지 확인하지 않았던 것이다.
+  - 이번에 확인해보니 이미 jekyll-sitemap이 설정되어 있었다!
+- 사이트맵을 새로 작성하기 전에 먼저 `_config.yml`의 plugins 부분을 확인해보자.
+
+```yml
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-paginate
+```
+
+- 위 코드는 내 블로그에 이미 적용되어 있던 설정이다. 기존에 사용하던 다른 플러그인까지 지울 필요는 없다.
+- Gemfile이나 테마의 `.gemspec` 파일에서도 jekyll-sitemap이 의존성으로 설정되어 있는지 확인한다.
+  - 내 블로그의 Gemfile에는 `gemspec`이라고 작성되어 있고 `jekyll-theme-hamilton.gemspec`에 아래와 같은 코드가 있었다.
+
+```ruby
+spec.add_runtime_dependency "jekyll-sitemap", "~> 1.4"
+```
+
+- 즉 Gemfile에 jekyll-sitemap이라는 문구가 직접 나타나지 않더라도 테마에서 설치하고 있을 수 있다.
+- 플러그인이 없다면 Jekyll을 사용하는 블로그인지 확인하고, 필요한 경우 Gemfile에 `gem 'jekyll-sitemap'`을 추가하여 `bundle install`을 진행한다. `_config.yml`의 plugins 목록에도 jekyll-sitemap을 추가한다.
+
+### 플러그인을 이용해서 자동 생성하기
+
+- jekyll-sitemap은 빌드할 때 post와 일반 HTML 페이지 등을 읽어 sitemap.xml을 만들어준다.
+  - 별도로 사이트맵의 포맷을 작성하거나 글을 추가할 때마다 URL을 관리하지 않아도 된다.
+  - 실제로 내 블로그에서 사용 중인 1.4.0 버전의 [플러그인 코드](https://github.com/jekyll/jekyll-sitemap/blob/v1.4.0/lib/jekyll/jekyll-sitemap.rb)를 확인해보면 이미 `/sitemap.xml` 경로를 사용하는 파일이 있을 경우 자동으로 생성하지 않는다.
+  - 플러그인을 설정해놓고 내가 작성한 sitemap.xml까지 추가했으니 자동 생성 기능을 사용하지 않고 있었던 것이다.
+- 기본 생성 방식으로 충분하다면 아래와 같이 진행하면 된다.
+
+  1. `_config.yml`의 url과 baseurl이 실제 블로그 주소에 맞게 설정되어 있는지 확인한다.
+  2. jekyll-sitemap이 의존성에 포함되어 있고 plugins에도 설정되어 있는지 확인한다.
+  3. 기존에 직접 작성한 sitemap.xml이 있다면 내용을 백업해두고 소스 루트의 해당 파일만 제거한다. 이미 정상적으로 자동 생성되고 있다면 제거하거나 작성할 파일은 없다.
+  4. 다시 빌드 및 배포하여 `/sitemap.xml`에 생성된 XML을 확인한다. 기존 글과 필요한 일반 페이지가 누락되지 않았는지, 불필요한 URL이 포함되지는 않았는지 확인한다.
+
+- 로컬에서 빌드한다면 `bundle exec jekyll build` 실행 후 `_site/sitemap.xml`을 확인할 수 있다.
+  - GitHub Pages에 배포한 후에도 실제 서비스 주소의 sitemap.xml이 정상적으로 열리는지 확인한다.
+- 기본 생성 방식에서 특정 페이지를 사이트맵에서 제외하려면 해당 페이지의 front matter에 `sitemap: false`를 추가할 수 있다.
+  - 일반 파일의 경우 `_config.yml`의 defaults를 이용하여 파일 경로별로 제외할 수도 있다. 예를 들어 검색에 노출할 필요가 없는 소유권 확인용 HTML 파일이 포함되었다면 해당 파일만 사이트맵에서 제외할 수 있다.
+  - 사이트맵에서 제외한다고 페이지 자체가 삭제되거나 검색엔진의 색인이 차단되는 것은 아니다.
+- 기존 사이트맵과 배포 주소가 동일하다면 robots.txt나 Search Console에 등록된 사이트맵 주소를 변경할 필요는 없다. 필요하면 같은 주소를 재제출한다.
+- 이번에는 기존에 직접 작성한 파일의 문제점을 찾아 수정하였고, 아직 자동 생성 방식으로 전환한 것은 아니다.
+  - 새로 블로그를 만드는 경우라면 먼저 플러그인의 자동 생성 방식을 사용해보고 필요한 URL이 잘 포함되는지 확인하는 편이 간단할 것 같다.
 
 ### 직접 sitemap.xml을 생성하는 방법
+
+- 자동 생성 플러그인의 결과를 사용하기 어렵거나 사이트맵의 대상과 포맷을 직접 관리해야 하는 경우에는 아래 방법으로 작성할 수 있다.
+- 이미 자동 생성된 사이트맵이 문제없이 동작한다면 이 부분은 넘어가도 된다.
 
 - github repository의 Jekyll 소스 루트(_config.yml이 있는 위치)에 sitemap.xml을 작성한다.
 - Jekyll은 Liquid 문법을 통해 빌드할 때 post의 목록을 가져올 수 있다.
@@ -335,6 +386,7 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 ## 다음에 확인할 것
 
 - [ ] 실제 서비스 주소와 _config.yml의 url이 일치하는가?
+- [ ] jekyll-sitemap 플러그인이 이미 설정되어 있는지, 직접 작성한 사이트맵이 자동 생성 기능을 대신하고 있지는 않은지 확인했는가?
 - [ ] sitemap.xml에 post와 필요한 일반 페이지가 포함되어 있는가?
 - [ ] robots.txt가 루트에서 접근 가능하고 사이트맵 주소가 올바른가?
 - [ ] GitHub Pages 배포에 성공했는가?

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 순수js웹에 react적용기 - redux
+last_modified_at: 2026-12-31
 categories: 웹
 tags: [react, javascript, webpack, babel, redux]
 toc: true
@@ -23,9 +24,9 @@ math: true
 - 이전에는 색 표시도 안되지만, react를 적용하고나서는 파란색의 리액트표시가 나오는것을 볼 수 있다.
 
 - 겉보기에는 큰 차이가 없지만, 내부 라이브러리가 변경된것이다.
-  - 직접 두 사이트를 들어가서 확인해볼수 있도록 하였다.
-  - [react적용전 - loaold.deokisys.site](http://loaold.deokisys.site/)
-  - [react적용 - loa.deokisys.site](http://loa.deokisys.site/)
+  - 작성 당시에는 두 사이트를 직접 확인할 수 있도록 하였다. (이전 주소: `loaold.deokisys.site`, `loa.deokisys.site`)
+  - 지금은 이전 도메인을 사용하지 않고 [각스더 GitHub Pages](https://deokisys.github.io/foundark-Front/)로 이전했다.
+  - 이전 과정은 [개인 프로젝트 GitHub Pages로 이전하기](/기타개발/2026/12/29/migrate-projects-to-github-pages.html)에 정리했다.
 
 - 어떤 문제가 있었고, 어떻게 해결했는지 설명한다.
 
